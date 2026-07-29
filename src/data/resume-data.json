@@ -403,7 +403,7 @@
       "description": "I am teaching Agentic AI to 1500+ students (on-site) and managing the 30k+ GIAIC Discord community to help students learn and grow in tech.",
       "bulletPoints": [
         {
-          "text": "Lead instructor for 1,500+ students learning latest tech-stacks, in Q1, Q2, Q3, and Q4",
+          "text": "Lead instructor for 1,500+ students learning latest tech-stacks, in Q1, Q2, Q3, Q4, and Q5.",
           "links": [
             {
               "name": "Q1 TypeScript (Programming Fundamentals)",
@@ -420,6 +420,10 @@
             {
               "name": "Q4 Agentic AI (Prompt & Context Engineering, MCP, and more)",
               "url": "https://www.linkedin.com/posts/asharibali_alhamdulillah-the-first-class-of-quarter-activity-7386401818840330241-J4Ah?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcqOlQBqooO0dPpDAJrkqkbM_t-duzoyvA"
+            },
+            {
+              "name": "Q5 Advanced Agent AI (Agent-Driven Development (ADD), AI-Native Products, and more)",
+              "url": "https://lnkd.in/p/dsEgpwNz"
             }
           ]
         },
@@ -448,15 +452,19 @@
               "url": "https://github.com/AsharibAli/100-days-of-code"
             },
             {
-              "name": "30 Days of 30 Projects (3k+ participants)",
+              "name": "30 Days of 30 Projects (5k+ participants)",
               "url": "https://github.com/AsharibAli/30days-of-30projects"
             },
+            {
+                "name": "Ramadan Coding Nights 1 (10k+ participants)",
+                "url": "https://www.linkedin.com/events/ramadannights-callingallgoverno7173851786829656064/"
+              },
               {
-                "name": "Ramadan Coding Nights (2k+ participants)",
+                "name": "Ramadan Coding Nights 2 (5k+ participants)",
                 "url": "https://github.com/AsharibAli/ramadan-coding-nights"
               },
               {
-                "name": "Ramadan Prompting Nights (300+ participants)",
+                "name": "Ramadan Prompting Nights (2k+ participants)",
                 "url": "https://github.com/AsharibAli/ramadan-prompting-nights"
               }
           ]
@@ -465,12 +473,16 @@
           "text": "Organized class-level coding challenges like (one-dollar-challenge & startup-challenge)",
           "links": [
             {
-              "name": "One Dollar Challenge (1k+ participants)",
+              "name": "One Dollar Challenge (1.5k+ participants)",
               "url": "https://www.linkedin.com/posts/asharibali_introducing-1-challenge-i-want-my-monday-activity-7325552476349206528-XtpE"
             },
             {
-              "name": "Startup Challenge (1k+ participants)",
+              "name": "Startup Challenge (1.5k+ participants)",
               "url": "https://www.linkedin.com/posts/asharibali_introducing-startup-challenge-reward-1000-activity-7345499971971874816-khuT"
+            },
+                       {
+              "name": "Day-to-day general challenges (2k+ participants)",
+              "url": "https://lnkd.in/p/dXu2-Dd6"
             }
           ]
         }
@@ -1047,7 +1059,7 @@
     },
     {
       "title": "Teaching",
-      "description": "3k+ students taught (onsite) about tech",
+      "description": "10k+ students taught (onsite) about tech",
       "icon": "👨‍🏫"
     },
     {
