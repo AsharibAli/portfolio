@@ -146,7 +146,7 @@
       "reference": [
         {
           "name": "👉 Reference",
-          "url": "  https://www.linkedin.com/posts/asharibali_somethingbig-buildinpublic-ai-activity-7168993498921193474-wPFn?utm_source=share&utm_medium=member_desktop          "
+          "url": "https://www.linkedin.com/posts/asharibali_somethingbig-buildinpublic-ai-activity-7168993498921193474-wPFn?utm_source=share&utm_medium=member_desktop"
         }
       ]
     },
@@ -456,17 +456,17 @@
               "url": "https://github.com/AsharibAli/30days-of-30projects"
             },
             {
-                "name": "Ramadan Coding Nights 1 (10k+ participants)",
-                "url": "https://www.linkedin.com/events/ramadannights-callingallgoverno7173851786829656064/"
-              },
-              {
-                "name": "Ramadan Coding Nights 2 (5k+ participants)",
-                "url": "https://github.com/AsharibAli/ramadan-coding-nights"
-              },
-              {
-                "name": "Ramadan Prompting Nights (2k+ participants)",
-                "url": "https://github.com/AsharibAli/ramadan-prompting-nights"
-              }
+              "name": "Ramadan Coding Nights 1 (10k+ participants)",
+              "url": "https://www.linkedin.com/events/ramadannights-callingallgoverno7173851786829656064/"
+            },
+            {
+              "name": "Ramadan Coding Nights 2 (5k+ participants)",
+              "url": "https://github.com/AsharibAli/ramadan-coding-nights"
+            },
+            {
+              "name": "Ramadan Prompting Nights (2k+ participants)",
+              "url": "https://github.com/AsharibAli/ramadan-prompting-nights"
+            }
           ]
         },
         {
@@ -480,7 +480,7 @@
               "name": "Startup Challenge (1.5k+ participants)",
               "url": "https://www.linkedin.com/posts/asharibali_introducing-startup-challenge-reward-1000-activity-7345499971971874816-khuT"
             },
-                       {
+            {
               "name": "Day-to-day general challenges (2k+ participants)",
               "url": "https://lnkd.in/p/dXu2-Dd6"
             }
@@ -498,7 +498,7 @@
       "description": "I'm leading the orchestration and management of IJT (Islami Jamiat-e-Talba Pakistan) official projects, from development to deployment (end-to-end) based on the project requirements.",
       "bulletPoints": [
         {
-          "text": "Engineered JAMIAT website and dashboard",
+          "text": "Built JAMIAT website and dashboard",
           "links": [
             {
               "name": "Jamiat Website",
@@ -507,7 +507,7 @@
           ]
         },
         {
-          "text": "Architected NEXT website and dashboard",
+          "text": "Built NEXT website and dashboard",
           "links": [
             {
               "name": "NEXT IJT Website",
@@ -525,7 +525,7 @@
           ]
         },
         {
-          "text": "Constructed SAFE website and dashboard",
+          "text": "Built SAFE website and dashboard",
           "links": [
             {
               "name": "SAFE Foundation Website",
@@ -534,11 +534,29 @@
           ]
         },
         {
-          "text": "Developed HAMQADAM platform and dashboard",
+          "text": "Built HAMQADAM platform and dashboard",
           "links": [
             {
               "name": "Hamqadam Magazine Website",
               "url": "https://hamqadam.com.pk/"
+            }
+          ]
+        },
+        {
+          "text": "Built Tarbiyah LMS platform and dashboards",
+          "links": [
+            {
+              "name": "Tarbiyah LMS",
+              "url": "https://tarbiyah.com.pk/"
+            }
+          ]
+        },
+        {
+          "text": "Built Student Desk platform and dashboard",
+          "links": [
+            {
+              "name": "Student Desk Website",
+              "url": "https://studentdesk.com.pk/"
             }
           ]
         },
@@ -727,12 +745,12 @@
       }
     },
     {
-      "title": "TaskAI",
+      "title": "MyTaskAI",
       "techStack": ["Task Management", "AI", "LLM"],
       "description": "A production-ready, event-driven, AI-powered task management platform featuring conversational AI (CUI) and traditional graphical UI (GUI) interfaces.",
       "link": {
         "label": "github.com",
-        "href": "https://github.com/AsharibAli/taskai"
+        "href": "https://github.com/AsharibAli/mytaskai"
       }
     },
     {
