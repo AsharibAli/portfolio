@@ -4,7 +4,12 @@
   "location": "Based in Pakistan 🇵🇰",
   "locationLink": "https://www.google.com/maps/place/nawabshah",
   "about": "I build and teach AI & cloud-native systems",
-  "summary": "I build AI and cloud-native systems, then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI, support a 30k+ tech community at GIAIC.",
+  "summary": "I design, build, and scale AI applications and cloud-native systems — as Co-Founder & CTO at Safock and previously Founder & CTO at EduHub — then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI and support a 30k+ tech community at GIAIC.",
+  "summaryLinks": [
+    { "label": "Safock", "url": "https://safock.com/" },
+    { "label": "EduHub", "url": "https://eduhub.dev/" },
+    { "label": "GIAIC", "url": "https://www.governorsindh.com/" }
+  ],
   "avatarUrl": "https://avatars.githubusercontent.com/u/102221198?v=4",
   "personalWebsiteUrl": "https://asharib.xyz",
   "contact": {

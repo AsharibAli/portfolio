@@ -11,6 +11,11 @@ interface NamedLink {
   url?: string;
 }
 
+interface SummaryLink {
+  label?: string;
+  url?: string;
+}
+
 interface EducationEntry {
   school?: string;
   degree?: string;
@@ -61,6 +66,7 @@ export interface ProfileData {
   locationLink?: string;
   about?: string;
   summary?: string;
+  summaryLinks?: SummaryLink[];
   personalWebsiteUrl?: string;
   contact?: {
     email?: string;
@@ -114,6 +120,19 @@ function link(label: string, href: string | undefined): string {
   return target ? `[${text(label)}](${target})` : text(label);
 }
 
+/**
+ * The summary is stored as plain text so the page metadata can reuse it
+ * verbatim; here the same labels the About section anchors become Markdown
+ * links, one substitution per label.
+ */
+function linkedSummary(summary: string, links: SummaryLink[] = []): string {
+  return links.reduce((line, { label, url: href }) => {
+    const target = url(href);
+    const token = text(label);
+    return token && target ? line.replace(token, `[${token}](${target})`) : line;
+  }, summary);
+}
+
 function period(start: string | undefined, end: string | undefined): string {
   return [start, end].map(text).filter(Boolean).join(" – ");
 }
@@ -126,7 +145,9 @@ function headerSection(data: ProfileData): string[] {
   const lines: string[] = [`# ${text(data.name) || "Profile"}`, ""];
 
   if (data.about) lines.push(`> ${text(data.about)}`, "");
-  if (data.summary) lines.push(text(data.summary), "");
+  if (data.summary) {
+    lines.push(linkedSummary(text(data.summary), data.summaryLinks), "");
+  }
 
   const facts: string[] = [];
   if (data.location) {

@@ -4,21 +4,28 @@ import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import Script from "next/script";
+import resumeData from "@/data/resume-data.json";
 
 const SITE_URL = "https://www.asharib.xyz";
+const SITE_TITLE = "Asharib Ali | AI & Cloud-Native Developer, Tech Educator";
+
+/**
+ * Single source of truth for every description surface — meta, OpenGraph,
+ * Twitter, Pinterest, and JSON-LD — read straight from the same field the
+ * About section renders, so the two can never drift apart.
+ */
+const SITE_DESCRIPTION = resumeData.summary;
 
 export const metadata: Metadata = {
   title: {
-    default: "Asharib Ali | AI & Cloud-Native Developer, Tech Educator",
+    default: SITE_TITLE,
     template: "%s | Asharib Ali",
   },
-  description:
-    "I build AI and cloud-native systems, then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI, support a 30k+ tech community at GIAIC, and serve as Founder & CTO at EduHub and Co-Founder & CTO at Safock.",
+  description: SITE_DESCRIPTION,
 
   openGraph: {
-    title: "Asharib Ali | AI & Cloud-Native Developer, Tech Educator",
-    description:
-      "I build AI and cloud-native systems, then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI, support a 30k+ tech community at GIAIC, and serve as Founder & CTO at EduHub and Co-Founder & CTO at Safock.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: "Asharib Ali Portfolio",
     images: [
@@ -37,9 +44,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Asharib Ali | AI & Cloud-Native Developer, Tech Educator",
-    description:
-      "I build AI and cloud-native systems, then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI, support a 30k+ tech community at GIAIC, and serve as Founder & CTO at EduHub and Co-Founder & CTO at Safock.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/og.png"],
     creator: "@0xAsharib",
     site: "@0xAsharib",
@@ -106,8 +112,7 @@ export const metadata: Metadata = {
 
   other: {
     "pinterest-media": "/og.png",
-    "pinterest-description":
-      "I build AI and cloud-native systems, then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI, support a 30k+ tech community at GIAIC, and serve as Founder & CTO at EduHub and Co-Founder & CTO at Safock.",
+    "pinterest-description": SITE_DESCRIPTION,
 
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
@@ -194,8 +199,7 @@ export default function RootLayout({
       "React",
       "Next.js",
     ],
-    description:
-      "I build AI and cloud-native systems, then turn that experience into practical teaching. I currently teach 1,500+ on-site students in Cloud Native and Agentic AI, support a 30k+ tech community at GIAIC, and serve as Founder & CTO at EduHub and Co-Founder & CTO at Safock.",
+    description: SITE_DESCRIPTION,
     address: {
       "@type": "PostalAddress",
       addressCountry: "Pakistan",
