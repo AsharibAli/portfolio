@@ -320,14 +320,23 @@
       "title": "Chief Technology Officer",
       "start": "2025 July",
       "end": "Present",
-      "description": "I've been working as a Co-Founder & CTO at Safock, building AI Automations for companies.",
+      "description": "I've been working as a Co-Founder & CTO at Safock — building AI systems for companies.",
       "bulletPoints": [
         {
-          "text": "Worked with enterprise teams to design AI-native systems.",
+          "text": "Building the first AI OS for textile industry.",
           "links": [
             {
-              "name": "Safock Website",
-              "url": "https://safock.com/"
+              "name": "Safock Textile",
+              "url": "https://textile.safock.com/"
+            }
+          ]
+        },
+        {
+          "text": "Worked with few enterprise companies to design their ai-native systems.",
+          "links": [
+            {
+              "name": "Safock Services",
+              "url": "https://services.safock.com/"
             }
           ]
         }
