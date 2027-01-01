@@ -1,10 +1,7 @@
+import { defineConfig, globalIgnores } from "eslint/config";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 
-const config = [
+export default defineConfig([
   ...nextCoreWebVitals,
-  {
-    ignores: [".next/**", "node_modules/**", "nextjs-pagespeed/**"],
-  },
-];
-
-export default config;
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "nextjs-pagespeed/**"]),
+]);

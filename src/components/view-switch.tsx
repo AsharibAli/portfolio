@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 
 export type ViewMode = "simple" | "detailed" | "developer";
 
+function isViewMode(value: string | undefined): value is ViewMode {
+  return value === "simple" || value === "detailed" || value === "developer";
+}
+
 const VIEW_OPTIONS: Array<{ label: string; value: ViewMode }> = [
   { label: "Quick", value: "simple" },
   { label: "Full", value: "detailed" },
@@ -47,7 +51,8 @@ export function ViewSwitch({
     const focusTabAt = (index: number) => {
       const safeIndex = (index + tabs.length) % tabs.length;
       const tab = tabs[safeIndex];
-      const nextView = tab.dataset.view as ViewMode;
+      const nextView = tab.dataset.view;
+      if (!isViewMode(nextView)) return;
 
       tab.focus();
       onChange(nextView);
@@ -74,7 +79,7 @@ export function ViewSwitch({
         role="tablist"
         aria-label="Portfolio view mode"
         onKeyDown={handleKeyDown}
-        className="surface-panel inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1 shadow-sm"
+        className="surface-panel inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1 shadow-xs"
       >
         {VIEW_OPTIONS.map((option) => (
           <Button
@@ -89,7 +94,7 @@ export function ViewSwitch({
               "rounded-full border border-transparent font-medium tracking-wide transition-all duration-200",
               SIZE_STYLES[size],
               currentView === option.value
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-primary text-primary-foreground shadow-xs"
                 : "bg-transparent text-muted-foreground hover:border-border hover:bg-accent/60 hover:text-foreground",
             )}
             onClick={() => onChange(option.value)}

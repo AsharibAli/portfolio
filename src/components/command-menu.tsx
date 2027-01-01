@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { CommandIcon } from "lucide-react";
 
 import {
   CommandDialog,
@@ -12,20 +13,51 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { Button } from "./ui/button";
-import { CommandIcon } from "lucide-react";
 
 interface Props {
   links: { url: string; title: string }[];
 }
 
+export type CommandMenuState =
+  | { readonly kind: "closed" }
+  | { readonly kind: "open" }
+  | { readonly kind: "printing" };
+
+export type CommandMenuEvent =
+  | { readonly type: "TOGGLE" }
+  | { readonly type: "SET_OPEN"; readonly open: boolean }
+  | { readonly type: "REQUEST_PRINT" }
+  | { readonly type: "PRINT_DISPATCHED" };
+
+export function commandMenuReducer(
+  state: CommandMenuState,
+  event: CommandMenuEvent,
+): CommandMenuState {
+  switch (event.type) {
+    case "TOGGLE":
+      return state.kind === "open" ? { kind: "closed" } : { kind: "open" };
+    case "SET_OPEN":
+      if (state.kind === "printing" && !event.open) return state;
+      return event.open ? { kind: "open" } : { kind: "closed" };
+    case "REQUEST_PRINT":
+      return { kind: "printing" };
+    case "PRINT_DISPATCHED":
+      return { kind: "closed" };
+    default: {
+      const _exhaustive: never = event;
+      return _exhaustive;
+    }
+  }
+}
+
 export const CommandMenu = ({ links }: Props) => {
-  const [open, setOpen] = React.useState(false);
+  const [state, dispatch] = React.useReducer(commandMenuReducer, { kind: "closed" });
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "j" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((open) => !open);
+        dispatch({ type: "TOGGLE" });
       }
     };
 
@@ -33,32 +65,45 @@ export const CommandMenu = ({ links }: Props) => {
     return () => document.removeEventListener("keydown", down);
   }, []);
 
+  // Wait two frames after closing the modal dialog so its backdrop/portal is
+  // removed from the DOM before the browser captures the print layout.
+  React.useEffect(() => {
+    if (state.kind !== "printing") return;
+    let frame2 = 0;
+    const frame1 = window.requestAnimationFrame(() => {
+      frame2 = window.requestAnimationFrame(() => {
+        dispatch({ type: "PRINT_DISPATCHED" });
+        window.print();
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(frame1);
+      if (frame2) window.cancelAnimationFrame(frame2);
+    };
+  }, [state.kind]);
+
   return (
     <>
       <Button
-        onClick={() => setOpen((open) => !open)}
+        onClick={() => dispatch({ type: "TOGGLE" })}
         variant="outline"
         size="icon"
+        data-menu-state={state.kind}
         className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 z-50 flex rounded-full shadow-lg print:hidden sm:bottom-4 sm:left-auto sm:right-4"
         aria-label="Open quick actions menu"
       >
         <CommandIcon className="h-5 w-5 sm:h-6 sm:w-6" />
       </Button>
-      <CommandDialog 
-        open={open} 
-        onOpenChange={setOpen}
+      <CommandDialog
+        open={state.kind === "open"}
+        onOpenChange={(open) => dispatch({ type: "SET_OPEN", open })}
         modal={true}
       >
         <CommandInput placeholder="Search links or actions..." />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Actions">
-            <CommandItem
-              onSelect={() => {
-                setOpen(false);
-                window.print();
-              }}
-            >
+            <CommandItem onSelect={() => dispatch({ type: "REQUEST_PRINT" })}>
               <span>Print profile</span>
             </CommandItem>
           </CommandGroup>
@@ -67,8 +112,8 @@ export const CommandMenu = ({ links }: Props) => {
               <CommandItem
                 key={url}
                 onSelect={() => {
-                  setOpen(false);
-                  window.open(url, "_blank");
+                  dispatch({ type: "SET_OPEN", open: false });
+                  window.open(url, "_blank", "noopener,noreferrer");
                 }}
               >
                 <span>{title}</span>

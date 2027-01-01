@@ -1,0 +1,11 @@
+{
+  "day": 1,
+  "portfolioId": 1,
+  "slug": "swiss-grid",
+  "title": "Swiss Grid",
+  "category": "editorial",
+  "launchDate": "2027-01-01",
+  "publishTime": "07:30",
+  "timeZone": "Asia/Karachi",
+  "sourceCommit": "e480ea2"
+}

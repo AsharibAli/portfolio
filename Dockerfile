@@ -1,22 +1,20 @@
-# Use the official lightweight Node.js 18 image.
+# Node.js 24 LTS — the same major version Vercel builds with.
 # https://hub.docker.com/_/node
-FROM node:22-slim
+FROM node:24-slim
 
-# Create and change to the app directory.
 WORKDIR /usr/src/app
 
-# Copy application dependency manifests to the container image.
-# A wildcard is used to ensure both package.json AND package-lock.json are copied.
-COPY package*.json ./
+# pnpm, pinned to package.json#packageManager.
+RUN npm install --global pnpm@10.34.9
 
-# Install all dependencies.
-RUN npm install --legacy-peer-deps
+# Install exactly the locked dependency versions (cached until they change).
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-# Copy local code to the container image.
+# Copy the source and build.
 COPY . .
+RUN pnpm build
 
-# Build the app
-RUN npm run build
-
-# Run the web service on container startup..
-CMD [ "npm", "start" ]
+ENV NODE_ENV=production
+EXPOSE 3000
+CMD ["pnpm", "start"]

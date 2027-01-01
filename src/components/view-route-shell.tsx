@@ -9,13 +9,13 @@ import { type ViewMode } from "@/components/view-switch";
 import { trackEvent } from "@/lib/utils";
 
 const PATH_TO_VIEW: Record<string, ViewMode> = {
-  "/": "detailed",
+  "/full": "detailed",
   "/quick": "simple",
   "/api": "developer",
 };
 
 const VIEW_TO_PATH: Record<ViewMode, string> = {
-  detailed: "/",
+  detailed: "/full",
   simple: "/quick",
   developer: "/api",
 };

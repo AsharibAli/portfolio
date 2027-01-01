@@ -42,3 +42,6 @@ next-env.d.ts
 .cursor
 
 overview.txt
+# portfolio tooling output
+/.portfolio-check/
+/.portfolio-shots/

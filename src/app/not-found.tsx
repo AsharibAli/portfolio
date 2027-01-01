@@ -3,7 +3,7 @@ import FlowiseChatbot from "@/components/chatbot";
 
 export default function NotFound() {
   return (
-    <div className="grid min-h-screen grid-rows-[1fr_auto] items-center justify-items-center gap-12 bg-background p-8 pb-14 sm:p-20">
+    <div className="classic grid min-h-screen grid-rows-[1fr_auto] items-center justify-items-center gap-12 bg-background p-8 pb-14 sm:p-20">
       <main className="surface-panel row-start-1 flex max-w-2xl flex-col items-center gap-7 p-8 text-center sm:p-10">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
           404 Error

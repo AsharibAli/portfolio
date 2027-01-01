@@ -316,6 +316,7 @@
     {
       "company": "Safock",
       "link": "https://safock.com/",
+      "email": "asharib@safock.com",
       "badges": ["Remote", "Full-Time"],
       "title": "Chief Technology Officer",
       "start": "2025 July",
@@ -326,8 +327,8 @@
           "text": "Building the first AI OS for textile industry.",
           "links": [
             {
-              "name": "Safock Textile",
-              "url": "https://textile.safock.com/"
+              "name": "Mavick",
+              "url": "https://mavick.si/"
             }
           ]
         },
@@ -505,6 +506,7 @@
     {
       "company": "IJT",
       "link": "https://jamiat.org.pk/",
+      "email": "asharib@jamiat.org.pk",
       "badges": ["Remote", "Volunteer"],
       "title": "Assistant Incharge (IT Department)",
       "start": "June 2025",
@@ -663,15 +665,38 @@
     "React/Next.js",
     "Tailwind CSS",
     "PostgreSQL",
+    "MongoDB",
     "Node.js",
+    "Hono",
+    "Express.js",
     "Python",
     "fastAPI",
     "SQLModel",
+    "Stripe",
     "Docker",
     "Docker Compose",
+    "Kubernetes",
+    "Helm",
+    "Terraform",
+    "Cloudflare Workers",
+    "Dapr",
+    "Kafka",
+    "Event-Driven Architecture",
     "CI/CD Actions",
     "Solidity",
     "EVM",
+    "Smart Contracts",
+    "Hardhat",
+    "Foundry",
+    "ERC-4337 Account Abstraction",
+    "OpenAI Agents SDK",
+    "LangChain",
+    "LangGraph",
+    "CrewAI",
+    "MCP (Model Context Protocol)",
+    "Multi-Agent Systems",
+    "RAG",
+    "Vercel AI SDK",
     "Tech Teaching",
     "API Development",
     "Frontend Development",
@@ -687,6 +712,159 @@
   ],
   "projects": [
     {
+      "title": "Mavick",
+      "techStack": ["Startup Project", "AI Agents", "Hono", "Cloudflare Workers"],
+      "description": "Safock's AI operating system for textile mills: one AI agent per department, each seeing only its own data, and nothing changes in the ERP until an admin approves.",
+      "link": {
+        "label": "mavick.si",
+        "href": "https://mavick.si/"
+      }
+    },
+    {
+      "title": "BluChyAI",
+      "techStack": ["Client Project", "Next.js", "Hono", "Stripe"],
+      "description": "An AI and cybersecurity training platform built for a Safock client, with self-paced video courses, certificates, subscriptions and corporate team training.",
+      "link": {
+        "label": "bluchyai.com",
+        "href": "https://bluchyai.com/"
+      }
+    },
+    {
+      "title": "DyorAI",
+      "techStack": ["Client Project", "AI Agents", "Next.js", "Stripe"],
+      "description": "A subscription platform whose AI agents combine technical, fundamental and on-chain analysis into a buy, hold or sell signal for any crypto token.",
+      "link": {
+        "label": "dyorai.co",
+        "href": "https://dyorai.co/"
+      }
+    },
+    {
+      "title": "Learn Visually",
+      "techStack": ["Side Project", "Next.js", "Interactive Tutorials"],
+      "description": "Free interactive tutorials that teach Linux, Git, Docker, Kubernetes, DNS, TLS and APIs visually, in browser playgrounds with nothing to install.",
+      "link": {
+        "label": "learnvisually.cloud",
+        "href": "https://learnvisually.cloud/"
+      }
+    },
+    {
+      "title": "EduAgent",
+      "techStack": ["Startup Project", "AI Agent", "LangChain", "Wagmi"],
+      "description": "The first AI agent for EduChain: it sends, swaps and bridges tokens, checks balances and analyzes on-chain data on request.",
+      "link": {
+        "label": "ai.eduhub.dev",
+        "href": "https://ai.eduhub.dev/"
+      }
+    },
+    {
+      "title": "EduKit",
+      "techStack": ["Startup Project", "Npm Package", "Hardhat", "Foundry"],
+      "description": "A starter kit for EduChain dApps in React & Next.js, Vue & Nuxt or Vite & Remix, with Hardhat or Foundry and six example dApps.",
+      "link": {
+        "label": "kit.eduhub.dev",
+        "href": "https://kit.eduhub.dev/"
+      }
+    },
+    {
+      "title": "EduBox",
+      "techStack": ["Startup Project", "No-Code", "Tokens", "NFTs"],
+      "description": "A no-code tool to configure and deploy tokens and NFTs on EduChain in one click.",
+      "link": {
+        "label": "box.eduhub.dev",
+        "href": "https://box.eduhub.dev/"
+      }
+    },
+    {
+      "title": "EduGPT",
+      "techStack": ["Startup Project", "AI", "Blockchain Explorer"],
+      "description": "The first AI-powered blockchain explorer for EduChain, explaining on-chain data in simple terms; its features later moved into EduAgent.",
+      "link": {
+        "label": "gpt.eduhub.dev",
+        "href": "https://gpt.eduhub.dev/"
+      }
+    },
+    {
+      "title": "EduHub dApp",
+      "techStack": ["Startup Project", "Next.js", "Open Campus ID"],
+      "description": "A learning dApp for EduChain: Web3 workshops and tutorials, sign-in with Open Campus ID, and verifiable credentials for what you learn.",
+      "link": {
+        "label": "app.eduhub.dev",
+        "href": "https://app.eduhub.dev/"
+      }
+    },
+    {
+      "title": "Jamiat Website",
+      "techStack": ["Volunteering Project", "Next.js", "MongoDB", "AWS S3"],
+      "description": "The official website and admin dashboard of Islami Jamiat-e-Talaba, Pakistan's oldest and largest student organization, founded in 1947.",
+      "link": {
+        "label": "jamiat.org.pk",
+        "href": "https://jamiat.org.pk/"
+      }
+    },
+    {
+      "title": "JamiatGPT",
+      "techStack": ["Volunteering Project", "AI SDK", "Next.js"],
+      "description": "An AI assistant for Islami Jamiat-e-Talaba Pakistan, built into the organization's website.",
+      "link": {
+        "label": "jamiat.org.pk",
+        "href": "https://jamiat.org.pk/jamiatgpt"
+      }
+    },
+    {
+      "title": "NextIJT",
+      "techStack": ["Volunteering Project", "Next.js", "TypeScript"],
+      "description": "Official website for NextIJT, a non-profit organization that provides free education to students in Pakistan.",
+      "link": {
+        "label": "nextijt.com",
+        "href": "https://nextijt.com/"
+      }
+    },
+    {
+      "title": "SAMA Academy",
+      "techStack": ["Volunteering Project", "Next.js", "MongoDB"],
+      "description": "Website and admin dashboard for IJT's Syed Abul A'la Maududi Academy, with its programs, speakers, events and gallery.",
+      "link": {
+        "label": "samaijt.com",
+        "href": "https://samaijt.com/"
+      }
+    },
+    {
+      "title": "Safe Foundation",
+      "techStack": ["Volunteering Project", "Next.js", "TypeScript"],
+      "description": "Official website for Safe Foundation, a non-profit nurturing intellectual growth and leadership in Pakistan.",
+      "link": {
+        "label": "safefoundation.xyz",
+        "href": "https://safefoundation.xyz/"
+      }
+    },
+    {
+      "title": "Hamqadam Magazine",
+      "techStack": ["Volunteering Project", "Next.js", "Sanity CMS"],
+      "description": "IJT's student-led magazine in Urdu and English, with monthly issues across 40+ categories that editors publish through Sanity CMS.",
+      "link": {
+        "label": "hamqadam.com.pk",
+        "href": "https://hamqadam.com.pk/"
+      }
+    },
+    {
+      "title": "Tarbiyah LMS",
+      "techStack": ["Volunteering Project", "Next.js", "Express", "MongoDB"],
+      "description": "A learning platform with self-paced courses, progress tracking and certificates, and separate portals for students, instructors and admins.",
+      "link": {
+        "label": "tarbiyah.com.pk",
+        "href": "https://tarbiyah.com.pk/"
+      }
+    },
+    {
+      "title": "Student Desk",
+      "techStack": ["Volunteering Project", "Next.js", "Hono", "Clerk"],
+      "description": "Students apply online to camps, competitions, courses and conventions and vote on campaign demands, with QR-verified admit cards, in Urdu or English.",
+      "link": {
+        "label": "studentdesk.com.pk",
+        "href": "https://studentdesk.com.pk/"
+      }
+    },
+    {
       "title": "Blockchain Research Tools",
       "techStack": ["Side Project", "Crypto", "Tools"],
       "description": "A curated list of great blockchain or crypto-based research tools, products, and services.",
@@ -700,7 +878,7 @@
       "techStack": ["GIAIC", "Web Development", "TypeScript"],
       "description": "Organized a 100 Days of Coding Challenge for 30k+ GIAIC students, covering basic to advanced level programming.",
       "link": {
-        "label": "linkedin.com",
+        "label": "github.com",
         "href": "https://github.com/AsharibAli/100-days-of-code"
       }
     },
@@ -741,6 +919,15 @@
       }
     },
     {
+      "title": "GIAIC Quiz App",
+      "techStack": ["GIAIC", "Next.js", "Quizzes"],
+      "description": "A quiz app for GIAIC students to test what they learned in class.",
+      "link": {
+        "label": "quizzes-nine.vercel.app",
+        "href": "https://quizzes-nine.vercel.app/"
+      }
+    },
+    {
       "title": "WhatsApp Me",
       "techStack": ["Claude Code", "Messaging", "Whatsapp"],
       "description": "Minimal plugin that lets Claude Code message you on the Whatsapp.",
@@ -756,6 +943,15 @@
       "link": {
         "label": "github.com",
         "href": "https://github.com/AsharibAli/pretext-skills"
+      }
+    },
+    {
+      "title": "Commit Conventions",
+      "techStack": ["Side Project", "Next.js", "Git"],
+      "description": "An interactive reference for Conventional Commits: searchable commit types with examples and a practice mode.",
+      "link": {
+        "label": "commit-conventions.vercel.app",
+        "href": "https://commit-conventions.vercel.app/"
       }
     },
     {
@@ -901,7 +1097,7 @@
       }
     },
     {
-      "title": "Safock",
+      "title": "Safock DeFi",
       "techStack": [
         "Hackathon Project",
         "Next.js",
@@ -924,21 +1120,21 @@
       }
     },
     {
-      "title": "NextIJT",
-      "techStack": ["Volunteering Project", "Next.js", "TypeScript"],
-      "description": "Official website for NextIJT, a non-profit organization that provides free education to students in Pakistan.",
+      "title": "CanvasGPT",
+      "techStack": ["Hackathon Project", "OpenAI", "Metaplex", "DSCVR"],
+      "description": "An AI assistant that helps developers build Canvas apps on DSCVR, with Metaplex Core NFTs for access; built for the DSCVR Canvas buildathon.",
       "link": {
-        "label": "nextijt.com",
-        "href": "https://nextijt.com/"
+        "label": "canvasgpt.vercel.app",
+        "href": "https://canvasgpt.vercel.app/"
       }
     },
     {
-      "title": "Safe Foundation",
-      "techStack": ["Volunteering Project", "Next.js", "TypeScript"],
-      "description": "Official website for Safe Foundation, a non-profit nurturing intellectual growth and leadership in Pakistan.",
+      "title": "BlinksGPT",
+      "techStack": ["Hackathon Project", "OpenAI", "Solana Blinks", "DSCVR"],
+      "description": "An AI assistant for building Solana Blinks on DSCVR, with subscription access through Blinks & Actions; built for the DSCVR Canvas buildathon.",
       "link": {
-        "label": "safefoundation.xyz",
-        "href": "https://safefoundation.xyz/"
+        "label": "github.com",
+        "href": "https://github.com/AsharibAli/BlinksGPT"
       }
     },
     {

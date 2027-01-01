@@ -14,7 +14,9 @@ interface ProfileHeroProps {
 export function ProfileHero({ data }: ProfileHeroProps) {
   return (
     <div className="card surface-panel flex flex-col-reverse gap-6 p-4 sm:p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-7">
-      <div className="flex-1 space-y-2.5">
+      {/* A gap, not space-y: the last child is print-only (display: none on
+          screen), and Tailwind 4's space-y would leave a margin above it. */}
+      <div className="flex flex-1 flex-col gap-2.5">
         <h1 className="break-words text-3xl font-semibold sm:text-4xl md:text-5xl">
           {data.name}
         </h1>
@@ -52,7 +54,7 @@ export function ProfileHero({ data }: ProfileHeroProps) {
         src={avatarImage}
         priority
         sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 96px"
-        className="h-24 w-24 flex-shrink-0 rounded-2xl border border-border object-cover sm:h-28 sm:w-28 md:h-32 md:w-32"
+        className="h-24 w-24 shrink-0 rounded-2xl border border-border object-cover sm:h-28 sm:w-28 md:h-32 md:w-32"
       />
 
     </div>

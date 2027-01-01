@@ -18,7 +18,7 @@ function Block({ className }: { className?: string }) {
 
 export function DetailedViewSkeleton() {
   return (
-    <main className="container relative mx-auto min-h-[100dvh] scroll-my-12 bg-background px-2 pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4 sm:pb-24 md:p-6 lg:p-8">
+    <main className="relative mx-auto w-full max-w-[1400px] min-h-[100dvh] scroll-my-12 bg-background px-2 pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4 sm:pb-24 md:p-6 lg:p-8">
       <div className="mx-auto w-full max-w-3xl space-y-6 pt-2 sm:space-y-8 sm:pt-4">
         <div className="card surface-panel flex flex-col-reverse gap-6 p-5 sm:p-7 md:flex-row md:items-center md:justify-between">
           <div className="flex-1 space-y-3">
@@ -78,7 +78,7 @@ export function SimpleViewSkeleton() {
 
 export function ApiViewSkeleton() {
   return (
-    <main className="container relative mx-auto min-h-[100dvh] scroll-my-12 bg-background px-2 pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4 sm:pb-24 md:p-6 lg:p-8">
+    <main className="relative mx-auto w-full max-w-[1400px] min-h-[100dvh] scroll-my-12 bg-background px-2 pb-[calc(8.5rem+env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4 sm:pb-24 md:p-6 lg:p-8">
       <div className="mx-auto w-full max-w-6xl space-y-3 pt-2 sm:space-y-4 sm:pt-4">
         <div className="card surface-panel space-y-4 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">

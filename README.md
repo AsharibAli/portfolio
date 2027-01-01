@@ -1,46 +1,34 @@
-# My Portfolio Website
+# Asharib Ali — Portfolio
 
-A clean, print-friendly portfolio website with a minimalist design. Built with modern technologies for optimal performance across all devices.
+One résumé, 1 portfolio experience across 1 genre, all rendered from a single source of truth: [`src/data/resume-data.json`](./src/data/resume-data.json).
 
-## Features
+## Routes
 
-- **Quick Setup**: Get started in minutes with a [single config file](./src/data/resume-data.json)
-- **Modern Tech Stack**: Next.js 16, React 19, TypeScript 5, Shadcn/UI, and TailwindCSS
-- **Auto-Generated Layout**: No manual adjustments needed
-- **Responsive Design**: Optimized for all devices
-- **Fast Performance**: Uses Next.js best practices
-- **AI Assistant**: Interactive assistant for user guidance and appointment scheduling
+| Route | What it is |
+| --- | --- |
+| `/` | The interactive index of published experiences. Hover or tap a dot to preview, click to enter. |
+| `/1` | Individual portfolio experiences with a floating navigator (previous, next, shuffle, index, and plain **Text view**). |
+| `/full`, `/quick`, `/api` | Classic views: detailed résumé page, quick card, and interactive JSON viewer. |
+| `/api/profile`, `/api/profile.md` | Machine-readable profile as JSON and LLM-friendly Markdown. |
 
-## Installation
+## Tech stack
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/AsharibAli/portfolio
-   ```
+Next.js 16.4 (App Router, static generation, Turbopack), React 19.3, Tailwind CSS 4 with CSS Modules, TypeScript 7, Motion, GSAP, Lenis, and three.js.
 
-2. Navigate to the project directory:
-   ```bash
-   cd portfolio
-   ```
+## Development
 
-3. Install dependencies:
-   ```bash
-   pnpm install
-   ```
+```bash
+pnpm install
+pnpm dev
+```
 
-4. Run the development server:
-   ```bash
-   pnpm run dev
-   ```
+Validate résumé data or run state-machine tests locally:
 
-## Live Demo
+```bash
+pnpm validate:data
+pnpm test:machines
+```
 
-View the [live demo](https://www.asharib.xyz/) to see it in action.
+## Live
 
-## Contributing
-
-Contributions are welcome! Feel free to submit issues or pull requests.
-
----
-
-Build with 💗 by Asharib
+[www.asharib.xyz](https://www.asharib.xyz/)

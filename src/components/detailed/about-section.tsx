@@ -52,7 +52,7 @@ export function AboutSection({ summary, links = [] }: AboutSectionProps) {
   return (
     <Section className="card surface-panel p-5 sm:p-6">
       <h2 className="text-2xl font-semibold">About</h2>
-      <p className="text-sm leading-relaxed text-muted-foreground sm:text-base print:text-[12px]">
+      <p className="text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-normal print:text-[12px]">
         {withLinks(summary, links)}
       </p>
     </Section>

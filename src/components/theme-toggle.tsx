@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { MoonStarIcon, SunMediumIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { THEME_CHROME, THEME_CHROME_SELECTOR, themeChromeMedia } from "@/lib/theme-chrome";
 import { cn } from "@/lib/utils";
 
 type Theme = "light" | "dark";
@@ -30,12 +31,31 @@ function readServerTheme(): Theme {
   return "dark";
 }
 
+function syncThemeChrome() {
+  const colour = THEME_CHROME[readTheme()];
+  document.querySelectorAll<HTMLMetaElement>(THEME_CHROME_SELECTOR).forEach((meta) => {
+    const media = themeChromeMedia(meta.getAttribute("content"), colour);
+    if (meta.getAttribute("media") !== media) meta.setAttribute("media", media);
+  });
+}
+
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(
     subscribeToTheme,
     readTheme,
     readServerTheme,
   );
+
+  // Keeps the address bar on the applied theme after a toggle. A client-side navigation back to
+  // a root page re-creates the metas with their OS-keyed media after this mounts, so <head> is
+  // watched too. It reads the attribute rather than `theme`, which is still the server snapshot
+  // during hydration.
+  useEffect(() => {
+    syncThemeChrome();
+    const observer = new MutationObserver(syncThemeChrome);
+    observer.observe(document.head, { childList: true });
+    return () => observer.disconnect();
+  }, [theme]);
 
   const icon = useMemo(() => {
     if (theme === "dark") {

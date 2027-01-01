@@ -4,5 +4,10 @@
 
 ## Live Profile Data
 
-- [Complete Profile (Markdown)](https://asharib.xyz/api/profile.md): LLM-friendly Markdown version of my complete profile — contact information, education, achievements, work experience, skills, projects, and key highlights. Prefer this endpoint.
-- [Complete Profile API (JSON)](https://asharib.xyz/api/profile): The same comprehensive data in structured JSON format.
+- [Complete Profile (Markdown)](https://www.asharib.xyz/api/profile.md): LLM-friendly Markdown version of my complete profile — contact information, education, achievements, work experience, skills, projects, and key highlights. Prefer this endpoint.
+- [Complete Profile API (JSON)](https://www.asharib.xyz/api/profile): The same comprehensive data in structured JSON format.
+
+## Site
+
+- [Portfolio index](https://www.asharib.xyz/): 1 interactive portfolio experience in 1 genre (route /1), all rendered from the same profile data above.
+- [Full portfolio](https://www.asharib.xyz/full): the complete profile as one conventional page.

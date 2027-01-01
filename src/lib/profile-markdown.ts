@@ -36,6 +36,7 @@ interface WorkBullet {
 interface WorkEntry {
   company?: string;
   link?: string;
+  email?: string;
   badges?: string[];
   title?: string;
   start?: string;
@@ -184,6 +185,7 @@ function workSection(data: ProfileData): string[] {
 
     const lines: string[] = [`### ${heading}`, ""];
     if (meta) lines.push(`*${meta}*`, "");
+    if (job.email) lines.push(`**Contact**: ${text(job.email)}`, "");
     if (job.description) lines.push(text(job.description), "");
 
     const bullets = (job.bulletPoints ?? [])

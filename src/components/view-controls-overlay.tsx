@@ -46,7 +46,7 @@ function ModePickerButton({ viewMode, onChange }: ModePickerButtonProps) {
       </DialogTrigger>
       <DialogContent
         className="surface-panel max-w-[20rem] sm:max-w-sm"
-        overlayClassName="bg-background/95 backdrop-blur-sm"
+        overlayClassName="bg-background/95 backdrop-blur-xs"
       >
         <DialogHeader>
           <DialogTitle className="text-center text-2xl font-semibold">

@@ -21,16 +21,32 @@
       "purpose": "any"
     }
   ],
-  "categories": ["technology", "education", "portfolio"],
+  "categories": [
+    "technology",
+    "education",
+    "portfolio"
+  ],
   "lang": "en-US",
   "dir": "ltr",
   "scope": "/",
   "shortcuts": [
     {
-      "name": "View Portfolio",
-      "short_name": "Portfolio",
-      "description": "View Asharib Ali's full portfolio",
+      "name": "Portfolio Index",
+      "short_name": "Index",
+      "description": "Every portfolio experience in one index",
       "url": "/",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Full Portfolio",
+      "short_name": "Full",
+      "description": "The complete classic portfolio",
+      "url": "/full",
       "icons": [
         {
           "src": "/icon-192.png",

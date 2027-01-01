@@ -1,6 +1,80 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+/* Scan exactly what Tailwind 3 scanned: the TypeScript sources under src/. */
+@source "../**/*.{ts,tsx}";
+
+/*
+ * Theme tokens for the classic views (shadcn-style). The colour channels live
+ * in the HSL variables below so the light/dark switch (:root[data-theme]) can
+ * swap them; `inline` makes utilities read them at the element.
+ */
+@theme inline {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/*
+ * Tailwind 4 changed a few Preflight defaults. Every page here was designed
+ * on Tailwind 3, so keep these exactly as they were. (Being in the base
+ * layer, any portfolio's own CSS still overrides them.)
+ */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* v4 gives form controls `font: inherit`, which also inherits width,
+     italics and numeric/ligature variants; v3 left those at the browser
+     default (e.g. a condensed page font didn't condense its buttons). */
+  button,
+  input,
+  select,
+  optgroup,
+  textarea,
+  ::file-selector-button {
+    font-style: normal;
+    font-stretch: normal;
+    font-variant: normal;
+    font-kerning: auto;
+    font-optical-sizing: auto;
+  }
+}
 
 @layer base {
   :root {
@@ -83,11 +157,20 @@
   }
 }
 
+/*
+ * Base layer.
+ *
+ * The site has two families of pages:
+ *  - the "classic" views (/full, /quick, /api, 404) — wrapped in `.classic`
+ *  - the gallery (/) and the portfolios (/1, /2, …), each of which owns
+ *    its entire visual identity.
+ *
+ * Typography, link, and touch-target opinions therefore live under
+ * `:where(.classic)` so they never leak into a portfolio. `:where()` keeps the
+ * specificity identical to the old bare-element selectors, so Tailwind
+ * utilities still win exactly as they did before.
+ */
 @layer base {
-  * {
-    @apply border-border;
-  }
-
   html {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -97,68 +180,94 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
-    line-height: 1.65;
-    letter-spacing: -0.01em;
     transition:
       background-color var(--duration-base) var(--ease-in-out-smooth),
       color var(--duration-base) var(--ease-in-out-smooth);
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
+  /* A visible, always-contrasting default; components may refine it. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* ── Classic views ─────────────────────────────────────────────── */
+
+  :where(.classic),
+  :where(.classic) * {
+    border-color: hsl(var(--border));
+  }
+
+  .classic {
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+  }
+
+  :where(.classic) h1,
+  :where(.classic) h2,
+  :where(.classic) h3,
+  :where(.classic) h4 {
     font-family: var(--font-serif), Georgia, serif;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  h1 {
+  :where(.classic) h1 {
     font-size: clamp(2rem, 3vw + 1rem, 3.75rem);
     line-height: 1.08;
   }
 
-  h2 {
+  :where(.classic) h2 {
     font-size: clamp(1.4rem, 1.2vw + 1rem, 2rem);
     line-height: 1.15;
   }
 
-  h3 {
+  :where(.classic) h3 {
     font-size: clamp(1.1rem, 0.8vw + 0.9rem, 1.35rem);
     line-height: 1.22;
   }
 
-  p {
+  :where(.classic) p {
     max-width: var(--measure);
     text-wrap: pretty;
   }
 
-  a {
+  :where(.classic) a {
     color: inherit;
     text-decoration-color: hsl(var(--muted-foreground) / 0.5);
     text-underline-offset: 0.18em;
   }
 
-  a:hover {
+  :where(.classic) a:hover {
     text-decoration-color: currentColor;
   }
 
-  :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 3px;
+  :where(.classic) :focus-visible {
+    outline-color: hsl(var(--ring));
   }
 
   @media (pointer: coarse) {
-    button,
-    [role="button"] {
+    :where(.classic) button,
+    :where(.classic) [role="button"] {
       min-height: 44px;
       min-width: 44px;
     }
 
-    a[aria-label] {
+    :where(.classic) a[aria-label] {
       min-height: 44px;
       min-width: 44px;
     }
+  }
+
+  /* ── Portfolios ────────────────────────────────────────────────── */
+
+  /* Borders default to the text colour inside a portfolio, which is what a
+     bare `border` utility intuitively means on any custom palette. */
+  :where([data-portfolio]),
+  :where([data-portfolio]) *,
+  :where([data-portfolio]) *::before,
+  :where([data-portfolio]) *::after {
+    border-color: currentColor;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -220,6 +329,10 @@
   }
 }
 
+/*
+ * Plain classes in the utilities layer, after the generated utilities — the
+ * same place Tailwind 3 put them, so they still win over e.g. `rounded-full`.
+ */
 @layer utilities {
   .section-spacing {
     @apply space-y-8 md:space-y-10;
@@ -234,7 +347,7 @@
   }
 
   .surface-panel {
-    @apply rounded-3xl border bg-card/90 backdrop-blur-sm;
+    @apply rounded-3xl border bg-card/90 backdrop-blur-xs;
     border-color: hsl(var(--border));
   }
 

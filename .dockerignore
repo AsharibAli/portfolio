@@ -1,3 +1,7 @@
 node_modules
 .next
-
+.git
+.portfolio-check
+.portfolio-shots
+nextjs-pagespeed
+*.tsbuildinfo

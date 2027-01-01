@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
+import { ArrowRightIcon, ExternalLinkIcon, MailIcon } from "lucide-react";
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
@@ -44,6 +44,15 @@ export function WorkExperienceSection({ work }: WorkExperienceSectionProps) {
             <h4 className="text-sm leading-none text-muted-foreground print:text-[12px]">
               {item.title}
             </h4>
+            {item.email ? (
+              <a
+                href={`mailto:${item.email}`}
+                className="link-hover inline-flex w-fit items-center gap-x-1.5 text-sm text-muted-foreground hover:underline print:text-[10px]"
+              >
+                <MailIcon className="h-3.5 w-3.5 shrink-0" />
+                {item.email}
+              </a>
+            ) : null}
           </CardHeader>
           <CardContent className="mt-2">
             <p className="mb-2 text-sm leading-relaxed print:text-[10px]">{item.description}</p>
@@ -54,7 +63,7 @@ export function WorkExperienceSection({ work }: WorkExperienceSectionProps) {
                     key={`${item.company}-${index}`}
                     className="flex items-center gap-x-2 leading-relaxed"
                   >
-                    <ArrowRightIcon className="h-3 w-3 flex-shrink-0 text-muted-foreground" />
+                    <ArrowRightIcon className="h-3 w-3 shrink-0 text-muted-foreground" />
                     <span className="min-w-0 leading-relaxed">
                       {point.text}
 

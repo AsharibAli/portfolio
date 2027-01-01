@@ -4,7 +4,8 @@ import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import Script from "next/script";
-import resumeData from "@/data/resume-data.json";
+import { resumeData } from "@/lib/data";
+import { THEME_CHROME, THEME_CHROME_SELECTOR } from "@/lib/theme-chrome";
 
 const SITE_URL = "https://www.asharib.xyz";
 const SITE_TITLE = "Asharib Ali | AI & Cloud-Native Developer, Tech Educator";
@@ -129,9 +130,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
+  // As served, the light colour is on: without JavaScript the page has no data-theme and is
+  // light. The pre-paint script switches the pair to the applied theme (src/lib/theme-chrome.ts).
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f3ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#171311" },
+    { media: "all", color: THEME_CHROME.light },
+    { media: "not all", color: THEME_CHROME.dark },
   ],
 };
 
@@ -192,8 +195,21 @@ export default function RootLayout({
       "Full Stack Development",
       "Cloud Native Development",
       "Agentic AI",
+      "Multi-Agent Systems",
+      "OpenAI Agents SDK",
+      "LangChain",
+      "LangGraph",
+      "Model Context Protocol (MCP)",
+      "Retrieval-Augmented Generation (RAG)",
+      "Kubernetes",
+      "Helm",
+      "Terraform",
+      "Dapr",
+      "Apache Kafka",
+      "Event-Driven Architecture",
       "Web3",
       "Solidity",
+      "Smart Contracts",
       "TypeScript",
       "Python",
       "React",
@@ -214,7 +230,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Runs before first paint so the saved theme applies without a flash.
+        {/* Runs before first paint so the saved theme, and the matching address-bar
+            colour, apply without a flash (the theme-color metas precede it in <head>;
+            see src/lib/theme-chrome.ts for why it switches their media, not content).
             Must stay a plain inline <script>: next/script does not emit
             beforeInteractive inline scripts into the static HTML. */}
         <script
@@ -224,6 +242,8 @@ export default function RootLayout({
     const savedTheme = localStorage.getItem("theme-preference");
     const nextTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
     document.documentElement.setAttribute("data-theme", nextTheme);
+    const chrome = ${JSON.stringify(THEME_CHROME)}[nextTheme];
+    document.querySelectorAll(${JSON.stringify(THEME_CHROME_SELECTOR)}).forEach((meta) => meta.setAttribute("media", meta.getAttribute("content") === chrome ? "all" : "not all"));
   } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };

@@ -11,7 +11,7 @@ interface AnimatedViewProps {
 
 export function AnimatedView({ isTransitioning, children }: AnimatedViewProps) {
   return (
-    <div className={cn("smooth-transition", isTransitioning ? "fade-out" : "fade-in")}>
+    <div className={cn("classic smooth-transition", isTransitioning ? "fade-out" : "fade-in")}>
       {children}
     </div>
   );

@@ -1,15 +1,27 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useReducer } from "react";
+import {
+  AlertCircleIcon,
+  BotIcon,
+  BracesIcon,
+  CheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  FileTextIcon,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { copyReducer, INITIAL_COPY_STATE } from "@/lib/clipboard-machine";
 import { cn } from "@/lib/utils";
-import { CopyIcon, CheckIcon, DownloadIcon, BotIcon, BracesIcon, FileTextIcon } from "lucide-react";
 
 interface JsonDisplayProps {
-  data: any;
+  data: unknown;
   title?: string;
 }
+
+const COPY_RESET_MS = 2000;
 
 /**
  * Rendered as real anchors rather than window.open handlers so the endpoints
@@ -32,25 +44,32 @@ const TOOLBAR_BUTTON =
 const TOOLBAR_ICON = "h-3 w-3 shrink-0 md:h-4 md:w-4";
 
 export function JsonDisplay({ data, title = "API Data" }: JsonDisplayProps) {
-  // State to track copy status
-  const [copied, setCopied] = useState(false);
+  const [copyState, dispatchCopy] = useReducer(copyReducer, INITIAL_COPY_STATE);
   // Computed during render so the JSON is part of the server HTML
   // instead of popping in after hydration.
   const jsonString = useMemo(() => JSON.stringify(data, null, 2), [data]);
 
-  // Function to copy JSON to clipboard
+  // Reset feedback after COPY_RESET_MS; keyed on nonce so rapid clicks restart the timer cleanly.
+  const copyNonce = copyState.kind === "idle" ? 0 : copyState.nonce;
+  useEffect(() => {
+    if (copyNonce === 0) return;
+    const timer = window.setTimeout(() => dispatchCopy({ type: "RESET" }), COPY_RESET_MS);
+    return () => window.clearTimeout(timer);
+  }, [copyNonce]);
+
   const copyToClipboard = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+      dispatchCopy({ type: "FAILED" });
+      return;
+    }
     try {
       await navigator.clipboard.writeText(jsonString);
-      setCopied(true);
-      // Reset copy status after 2 seconds
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy text: ", err);
+      dispatchCopy({ type: "SUCCEEDED" });
+    } catch {
+      dispatchCopy({ type: "FAILED" });
     }
   };
 
-  // Function to download JSON as file
   const downloadJson = () => {
     const blob = new Blob([jsonString], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -63,27 +82,38 @@ export function JsonDisplay({ data, title = "API Data" }: JsonDisplayProps) {
     URL.revokeObjectURL(url);
   };
 
+  const liveAnnouncement =
+    copyState.kind === "copied"
+      ? "Profile JSON copied to clipboard."
+      : copyState.kind === "failed"
+        ? "Could not copy to clipboard. Use Download JSON instead."
+        : "";
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-3 sm:space-y-4">
-      {/* Header with title and action buttons */}
       <Card className="p-0">
         <CardHeader className="mb-0 px-3 py-2 sm:px-4 sm:py-2.5 md:px-6 md:py-3">
           <div className="flex flex-col justify-center gap-2 sm:min-h-[3.5rem] sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-center text-base font-semibold leading-none sm:text-left sm:text-xl md:text-2xl">
+            <h2 className="text-center text-base font-semibold leading-none sm:text-left sm:text-xl sm:leading-7 md:text-2xl md:leading-8">
               {title}
             </h2>
             <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:justify-end sm:gap-2">
-              {/* Copy JSON button */}
               <Button
                 onClick={copyToClipboard}
                 variant="outline"
                 size="sm"
                 className={TOOLBAR_BUTTON}
+                data-copy-state={copyState.kind}
               >
-                {copied ? (
+                {copyState.kind === "copied" ? (
                   <>
                     <CheckIcon className={TOOLBAR_ICON} />
                     <span>Copied!</span>
+                  </>
+                ) : copyState.kind === "failed" ? (
+                  <>
+                    <AlertCircleIcon className={TOOLBAR_ICON} />
+                    <span>Copy failed</span>
                   </>
                 ) : (
                   <>
@@ -93,7 +123,6 @@ export function JsonDisplay({ data, title = "API Data" }: JsonDisplayProps) {
                 )}
               </Button>
 
-              {/* Download button */}
               <Button
                 onClick={downloadJson}
                 variant="outline"
@@ -104,9 +133,6 @@ export function JsonDisplay({ data, title = "API Data" }: JsonDisplayProps) {
                 <span>Download JSON</span>
               </Button>
 
-              {/* Endpoint routes. The odd one out spans both mobile columns so
-                  the grid never ends on a half-empty row; col-span is inert
-                  once the container becomes a flex row at sm. */}
               {ROUTE_LINKS.map(({ label, href, Icon }, index) => (
                 <Button
                   key={href}
@@ -126,27 +152,21 @@ export function JsonDisplay({ data, title = "API Data" }: JsonDisplayProps) {
               ))}
             </div>
           </div>
+          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {liveAnnouncement ? <span key={copyNonce}>{liveAnnouncement}</span> : null}
+          </span>
         </CardHeader>
       </Card>
 
-      {/* JSON display area */}
       <Card className="p-0">
         <CardContent className="p-0">
-          {/* `overscroll-contain` stops a flick inside the viewer from chaining
-              into the page scroll, which is what makes nested scrolling feel
-              broken on touch devices. */}
           <div className="max-h-[58dvh] overflow-auto overscroll-contain sm:max-h-[75vh]">
-            {/* Long LinkedIn URLs in the data make this pane far wider than a
-                phone screen, so wrap on mobile — one scroll axis instead of
-                two — and restore exact JSON formatting from sm up. */}
-            <pre className="whitespace-pre-wrap break-words p-3 font-mono text-[12px] leading-relaxed text-foreground sm:whitespace-pre sm:break-normal sm:p-4 sm:text-sm md:p-6">
+            <pre className="whitespace-pre-wrap break-words p-3 font-mono text-[12px] leading-relaxed text-foreground sm:whitespace-pre sm:break-normal sm:p-4 sm:text-sm sm:leading-5 md:p-6">
               <code className="language-json">{jsonString}</code>
             </pre>
           </div>
         </CardContent>
       </Card>
-
-
     </div>
   );
 }

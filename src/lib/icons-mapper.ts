@@ -10,11 +10,14 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 import { type ResumeData } from "@/lib/data";
+import type { SocialNetwork } from "@/lib/resume-schema";
 
 /**
- * Map of social platform names to their icon components
+ * Map of social platform names to their icon components. Typed against the
+ * schema's network list, so a network added there without an icon here fails
+ * the type check.
  */
-const iconMap = {
+const iconMap: Record<SocialNetwork, React.ComponentType<{ className?: string }>> = {
   WhatsApp: WhatsAppIcon,
   Telegram: TelegramIcon,
   LinkedIn: LinkedInIcon,
@@ -24,7 +27,7 @@ const iconMap = {
   Youtube: YoutubeIcon,
   Facebook: FacebookIcon,
   Instagram: InstagramIcon,
-} as const;
+};
 
 /**
  * Enhanced resume data type with icon components
@@ -50,7 +53,7 @@ export function addIconsToResumeData(data: ResumeData): ResumeDataWithIcons {
       ...data.contact,
       social: data.contact.social.map((social) => ({
         ...social,
-        icon: iconMap[social.name as keyof typeof iconMap] || GitHubIcon,
+        icon: iconMap[social.name],
       })),
     },
   };
