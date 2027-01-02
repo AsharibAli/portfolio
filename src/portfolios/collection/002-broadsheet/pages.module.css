@@ -1,0 +1,1399 @@
+/* 002 — The Broadsheet: page layouts (A1 front … C2 back page). */
+
+.continued {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
+  text-align: right;
+}
+
+/* ── A1: banner ──────────────────────────────────────────────────────── */
+
+.bannerBlock {
+  padding: clamp(16px, 2.2vw, 30px) 0 clamp(16px, 1.8vw, 24px);
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+}
+
+.banner {
+  max-width: 17ch;
+  margin-inline: auto;
+  font-family: var(--f-display);
+  font-size: clamp(2.35rem, 0.9rem + 5.6vw, 6.7rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.banner:focus {
+  outline: none;
+}
+
+.bannerDeck {
+  max-width: 54ch;
+  margin: clamp(10px, 1.2vw, 16px) auto 0;
+  font-size: clamp(1.06rem, 0.95rem + 0.5vw, 1.42rem);
+  font-style: italic;
+  line-height: 1.34;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    animation: ink 1s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes ink {
+  from {
+    opacity: 0;
+    letter-spacing: 0.02em;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── A1: lead band ───────────────────────────────────────────────────── */
+
+.leadStory {
+  display: flex;
+  flex-direction: column;
+}
+
+.leadBody {
+  column-width: 15rem;
+  flex: 1;
+}
+
+.pullQuote {
+  column-span: all;
+  margin: 12px 0 16px;
+  padding: 12px 4% 14px;
+  border-block: 1px solid var(--ink);
+  text-align: center;
+}
+
+.pullQuote p {
+  font-size: clamp(1.4rem, 1rem + 1.3vw, 2.2rem);
+  font-style: italic;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.runIn {
+  font-family: var(--f-gothic);
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.inlineJump {
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+}
+
+.numbers {
+  display: flex;
+  flex-direction: column;
+}
+
+.numberList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+
+.number {
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--hair);
+}
+
+@media (min-width: 1100px) {
+  .numbers {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+  }
+
+  .numberList {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: 0;
+  }
+
+  .number {
+    padding: 2px 14px 2px;
+    border-bottom: 0;
+    border-left: 1px solid var(--hair);
+  }
+}
+
+.numberTitle {
+  font-family: var(--f-gothic);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.numberValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35em;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.figure {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 1.5rem + 1.3vw, 2.85rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.numberLead,
+.unit {
+  font-size: 0.93rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .numberList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The broadsheet's fold: a soft crease across the page. */
+.fold {
+  position: relative;
+  height: 26px;
+}
+
+.fold::before {
+  content: "";
+  position: absolute;
+  inset: 4px calc(var(--margin) * -1);
+  background: linear-gradient(
+    to bottom,
+    rgb(22 22 22 / 0),
+    rgb(22 22 22 / 0.05) 46%,
+    rgb(22 22 22 / 0.11) 50%,
+    rgb(255 255 255 / 0.45) 53%,
+    rgb(255 255 255 / 0)
+  );
+}
+
+.fold::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 3px solid var(--red);
+}
+
+/* ── A1: below the fold ──────────────────────────────────────────────── */
+
+.teaser {
+  display: flex;
+  flex-direction: column;
+}
+
+.teaserTitle {
+  margin-top: 6px;
+  font-family: var(--f-text);
+  font-size: clamp(1.22rem, 1rem + 0.55vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.teaserText {
+  flex: 1;
+  margin-top: 10px;
+  font-size: 0.98rem;
+}
+
+.inside {
+  display: flex;
+  flex-direction: column;
+}
+
+.insideList {
+  display: grid;
+}
+
+.insideRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 0 7px;
+  border-bottom: 1px solid var(--hair);
+  text-decoration: none;
+}
+
+.insideCode {
+  min-width: 1.7em;
+  font-family: var(--f-display);
+  font-size: 1.32rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.insideName {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.leader {
+  flex: 1;
+  min-width: 10px;
+  border-bottom: 1px dotted var(--ink-soft);
+  transform: translateY(-4px);
+}
+
+.insideNote {
+  font-family: var(--f-gothic);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) {
+  .insideRow:hover .insideName {
+    color: var(--red);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.market {
+  display: grid;
+  gap: 16px 40px;
+}
+
+.marketHead {
+  display: flex;
+  flex-direction: column;
+}
+
+.marketHead .continued {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 0;
+  text-align: left;
+}
+
+.marketBars {
+  display: grid;
+  align-content: start;
+}
+
+.marketRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.6rem;
+  grid-template-areas:
+    "name figure"
+    "track track";
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 7px 0 8px;
+  border-bottom: 1px dotted var(--hair);
+}
+
+.marketName {
+  grid-area: name;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.marketTrack {
+  grid-area: track;
+  display: block;
+  height: 9px;
+  background: repeating-linear-gradient(90deg, rgb(22 22 22 / 0.1) 0 1px, transparent 1px 12.5%);
+}
+
+.marketBar {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.marketFigure {
+  grid-area: figure;
+  font-family: var(--f-gothic);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketBar {
+    animation: grow 1.1s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (min-width: 700px) {
+  .marketBars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .marketRow {
+    grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) 3.4rem;
+    grid-template-areas: "name track figure";
+    align-items: center;
+  }
+}
+
+@media (min-width: 1100px) {
+  .market {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+/* ── A2 / A3: news pages ─────────────────────────────────────────────── */
+
+.jumpHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: 6px 0 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.jumpHeadline {
+  font-family: var(--f-text);
+  font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+/* A2: the lead story's chart, every post held now on one calendar. */
+.calendar {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.calDeck {
+  margin-top: -4px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.calPlot {
+  position: relative;
+  margin-top: 10px;
+}
+
+.calBand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 22px;
+  border-left: 1px dashed var(--red);
+  background: repeating-linear-gradient(-45deg, rgb(143 29 29 / 0.2) 0 1px, transparent 1px 6px);
+}
+
+.calRows {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+
+.calLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35em;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.calLabel strong {
+  font-family: var(--f-gothic);
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.calSpan {
+  margin-left: auto;
+  font-family: var(--f-gothic);
+  font-size: 0.68rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.calTrack {
+  position: relative;
+  display: block;
+  height: 10px;
+  margin-top: 3px;
+}
+
+.calBar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--ink);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calBar {
+    animation: grow 1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+.calAxis {
+  position: relative;
+  height: 22px;
+  margin-top: 8px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--f-gothic);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.calTick {
+  position: absolute;
+  top: 0;
+  padding-top: 5px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.calTick::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  height: 4px;
+  border-left: 1px solid var(--ink);
+}
+
+.calTick:first-child {
+  transform: none;
+}
+
+.calTick:first-child::before {
+  left: 0;
+}
+
+.calTick:last-child {
+  transform: translateX(-100%);
+}
+
+.calTick:last-child::before {
+  left: auto;
+  right: 0;
+}
+
+.challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgb(22 22 22 / 0.035);
+}
+
+.challengeTitle {
+  font-family: var(--f-gothic);
+  font-size: clamp(1.7rem, 1.2rem + 1.3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.challengeDeck {
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.sortBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.sortLabel {
+  margin-right: 4px;
+  font-family: var(--f-gothic);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sortButton {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--ink);
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sortButton[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (hover: hover) {
+  .sortButton[aria-pressed="false"]:hover {
+    background: var(--paper-shade);
+  }
+}
+
+.challengeTable {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.challengeTable thead th {
+  padding: 6px 10px 6px 0;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--f-gothic);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.challengeTable thead th:last-child {
+  padding-right: 0;
+}
+
+.challengeTable tbody > tr > * {
+  border-bottom: 1px dotted rgb(22 22 22 / 0.4);
+  vertical-align: top;
+}
+
+.challengeName {
+  padding: 8px 10px 8px 0;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.noteMark {
+  margin-left: 2px;
+  font-family: var(--f-text);
+  font-weight: 400;
+  color: var(--red);
+}
+
+.challengeFigure {
+  width: 34%;
+  padding: 10px 10px 8px 0;
+}
+
+.tableTrack {
+  display: block;
+  height: 8px;
+  background: rgb(22 22 22 / 0.09);
+}
+
+.tableBar {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left center;
+}
+
+.tableFigure {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--f-gothic);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.challengeSource {
+  padding: 8px 0;
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.tableLink {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.tableLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tablePosted {
+  display: block;
+  color: var(--ink-soft);
+}
+
+@media (pointer: coarse) {
+  .sortButton {
+    min-height: 44px;
+  }
+
+  .tableLink {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+.notes {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.chronology {
+  display: flex;
+  flex-direction: column;
+}
+
+.chronoList {
+  display: grid;
+}
+
+.chronoItem {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 7px 0 8px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.chronoYear {
+  font-family: var(--f-display);
+  font-size: 1.42rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.chronoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.chronoLine {
+  line-height: 1.3;
+}
+
+.chronoTitle {
+  font-weight: 700;
+}
+
+.chronoOrg {
+  font-style: italic;
+}
+
+.chronoPeriod {
+  font-family: var(--f-gothic);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.chronoJump {
+  font-size: 0.74rem;
+}
+
+.schools {
+  display: flex;
+  flex-direction: column;
+}
+
+.schoolList {
+  margin-top: 12px;
+}
+
+.school {
+  padding: 10px 0 11px;
+  border-top: 1px solid var(--hair);
+}
+
+.schoolDegree {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.schoolName {
+  font-style: italic;
+}
+
+.schoolPeriod {
+  margin-top: 2px;
+  font-family: var(--f-gothic);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ── B1: briefs ──────────────────────────────────────────────────────── */
+
+.kindIndex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.kindLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 32px;
+  margin-right: 12px;
+  padding-right: 12px;
+  border-right: 1px solid var(--hair);
+  font-family: var(--f-gothic);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.kindLink:hover {
+  color: var(--red);
+}
+
+.kindCount {
+  font-weight: 600;
+  color: var(--red);
+}
+
+@media (pointer: coarse) {
+  .kindLink {
+    min-height: 44px;
+  }
+}
+
+.briefs {
+  column-width: 14rem;
+  column-gap: var(--gutter);
+  column-rule: 1px solid var(--hair);
+}
+
+.kindGroup {
+  margin-bottom: 18px;
+}
+
+.kindTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 5px 8px 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-gothic);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.kindTitle .kindCount {
+  color: var(--red-light);
+}
+
+.brief {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+  break-inside: avoid;
+}
+
+.briefTitle {
+  position: relative;
+  display: inline-block;
+  font-family: var(--f-text);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.briefLink {
+  text-decoration: none;
+}
+
+.briefLink:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .briefLink {
+    padding-block: 12px;
+  }
+}
+
+.briefText {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: pretty;
+}
+
+.briefMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 6px;
+  font-family: var(--f-gothic);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.briefHost {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--red);
+}
+
+.brief[data-marked] {
+  border-bottom-color: var(--red);
+}
+
+.brief[data-marked] .briefTitle {
+  margin-top: 6px;
+}
+
+.brief[data-marked] .briefText {
+  margin-top: 11px;
+}
+
+.markNote {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px 16px 14px;
+  border: 2px solid var(--red);
+  background: rgb(143 29 29 / 0.05);
+}
+
+.markLead {
+  line-height: 1.4;
+}
+
+.markKicker {
+  margin-right: 0.5em;
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.markList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 0.95rem;
+}
+
+.markActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+
+.markClear {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .markClear:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@media (pointer: coarse) {
+  .markClear {
+    min-height: 44px;
+  }
+
+  .markList a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ── B2: honors ──────────────────────────────────────────────────────── */
+
+.resultsTitle {
+  margin: 6px 0 12px;
+  font-family: var(--f-gothic);
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.groupCount {
+  margin-left: 0.15em;
+  font-family: var(--f-display);
+  font-weight: 400;
+  color: var(--red);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 3px 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.resultRank {
+  grid-row: span 2;
+  font-family: var(--f-display);
+  font-size: 1.7rem;
+  line-height: 0.95;
+  color: var(--red);
+}
+
+.resultTitle {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.honorRefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-family: var(--f-gothic);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.honorRef {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.honorRef:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.honorHost {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+@media (pointer: coarse) {
+  .honorRef {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.4em;
+    min-height: 44px;
+  }
+}
+
+.notices {
+  column-width: 15rem;
+  column-gap: var(--gutter);
+  column-rule: 1px solid var(--hair);
+}
+
+.noticeGroup {
+  margin-bottom: 20px;
+}
+
+.noticeHeading {
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 3px solid var(--ink);
+  font-family: var(--f-gothic);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.notice {
+  margin-bottom: 10px;
+  padding: 12px 12px 8px;
+  border: 1px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--hair);
+  text-align: center;
+  break-inside: avoid;
+}
+
+.noticeTitle {
+  margin-bottom: 4px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.notice .honorRefs {
+  justify-content: center;
+}
+
+/* ── C1: classified ──────────────────────────────────────────────────── */
+
+/* One balanced column flow for the ads and the Almanac at its foot: however
+   many ads there are, every column ends near the same line (no empty rail). */
+.ads {
+  column-width: 13rem;
+  column-gap: 20px;
+  column-rule: 1px solid var(--hair);
+}
+
+.adGroup {
+  margin-bottom: 16px;
+}
+
+.adCategory {
+  margin-bottom: 4px;
+  padding: 5px 8px 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-gothic);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.ad {
+  padding: 7px 0 8px;
+  border-bottom: 1px solid var(--hair);
+  break-inside: avoid;
+}
+
+/* Ads that point at circled briefs are set as boxed display ads. */
+.adDisplay {
+  margin: 6px 0 8px;
+  padding: 8px 10px 9px;
+  border: 1px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--hair);
+}
+
+.adLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.adSkill {
+  font-family: var(--f-gothic);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* A long name pushes the box number down: it keeps to the right edge. */
+.adBox {
+  margin-left: auto;
+  font-family: var(--f-gothic);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.adJump {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
+.adPage {
+  white-space: nowrap;
+}
+
+/* Set apart from the ads by an ink rule above its title; it may continue
+   into the next column between items, like any column of type. */
+.almanac {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
+}
+
+.almanacTitle {
+  break-after: avoid;
+}
+
+.almanacItem {
+  padding: 8px 0 9px;
+  border-bottom: 1px solid var(--hair);
+  break-inside: avoid;
+}
+
+.almanacNote {
+  break-before: avoid;
+}
+
+.almanacItem dt {
+  font-family: var(--f-gothic);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.almanacItem dd {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+/* ── C2: letters (back page) ─────────────────────────────────────────── */
+
+.desk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.deskTitle {
+  margin: 8px 0 12px;
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 1.4rem + 2.6vw, 4.2rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.email {
+  max-width: 100%;
+  font-size: clamp(1.3rem, 0.9rem + 1.7vw, 2.5rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (pointer: coarse) {
+  .email {
+    padding-block: 10px;
+  }
+}
+
+.deskFacts {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.deskFacts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
+}
+
+.deskFacts dt {
+  font-family: var(--f-gothic);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.bureauList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  column-gap: 20px;
+}
+
+.bureau {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hair);
+  text-decoration: none;
+}
+
+.bureauIcon {
+  grid-row: span 2;
+  width: 20px;
+  height: 20px;
+}
+
+.bureauName {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bureauHandle {
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .bureau:hover .bureauName {
+    color: var(--red);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.wireText {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.wireLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--f-gothic);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.wirePath {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--red);
+}
+
+.wireLink:hover .wirePath {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.colophon p {
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.endmark {
+  margin-top: 34px;
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.5rem);
+  letter-spacing: 0.3em;
+  text-align: center;
+  color: var(--red);
+}

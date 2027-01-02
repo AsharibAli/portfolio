@@ -1,11 +1,11 @@
 {
-  "day": 1,
-  "portfolioId": 1,
-  "slug": "swiss-grid",
-  "title": "Swiss Grid",
+  "day": 2,
+  "portfolioId": 2,
+  "slug": "broadsheet",
+  "title": "The Broadsheet",
   "category": "editorial",
   "launchDate": "2027-01-01",
   "publishTime": "07:30",
   "timeZone": "Asia/Karachi",
-  "sourceCommit": "e480ea2"
+  "sourceCommit": "ff79efc"
 }

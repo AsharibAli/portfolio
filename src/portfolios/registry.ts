@@ -57,6 +57,7 @@ type Row = [
 const ROWS: Row[] = [
   // Editorial & Print
   [1, "swiss-grid", "Swiss Grid", "International Typographic Style on a strict twelve-column grid", "#f1efe9", "#111111", "#e4002b", "light"],
+  [2, "broadsheet", "The Broadsheet", "A front-page edition of a career, set in columns and headlines", "#f3eee2", "#161616", "#8f1d1d", "light"],
 ];
 
 export const PORTFOLIOS: readonly PortfolioEntry[] = ROWS.map(

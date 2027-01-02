@@ -1,0 +1,649 @@
+/* 002 — The Broadsheet: tokens, folio bar, masthead, and the turning leaf. */
+
+.root {
+  --paper: #f3eee2;
+  --paper-shade: #e9e2d1;
+  --ink: #161616;
+  --ink-soft: #4a4740;
+  --red: #8f1d1d;
+  --red-light: #f2b8ad;
+  --hair: rgb(22 22 22 / 0.28);
+  --margin: clamp(16px, 3.6vw, 56px);
+  --gutter: clamp(24px, 2.4vw, 36px);
+  --bar-h: 46px;
+  --max: 1480px;
+  --f-display: var(--bs-display), "Libre Caslon Display", "Iowan Old Style", Georgia, serif;
+  --f-text: var(--bs-text), "Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-gothic: var(--bs-gothic), "Oswald", "Arial Narrow", sans-serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0 0.04 0 0 0 0.11 -0.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  overflow-x: clip;
+}
+
+.root a {
+  color: inherit;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.root [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.root ::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.skip {
+  position: absolute;
+  left: var(--margin);
+  top: -120px;
+  z-index: 60;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-gothic);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* ── Folio bar (sticky thumb index) ─────────────────────────────────── */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  border-bottom: 1px solid var(--ink);
+  box-shadow: 0 3px 0 -1px var(--paper), 0 4px 0 -1px var(--ink);
+}
+
+.barInner {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.barBrand {
+  display: none;
+}
+
+.tabs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 1px solid var(--hair);
+}
+
+.tabs > li {
+  display: flex;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: var(--bar-h);
+  padding: 0 4px;
+  border-right: 1px solid var(--hair);
+  font-family: var(--f-gothic);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tabCode {
+  font-weight: 600;
+  color: var(--red);
+}
+
+.tabName {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tab[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tab[aria-current="page"] .tabCode {
+  color: var(--red-light);
+}
+
+.tab[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--red);
+}
+
+@media (hover: hover) {
+  .tab:not([aria-current="page"]):hover {
+    background: var(--paper-shade);
+  }
+}
+
+/* Any jump line being pointed at (or focused) underlines the tab it turns to. */
+.root:has([data-to="A1"]:is(:hover, :focus-visible)) .tab[data-tab="A1"]:not([aria-current="page"]),
+.root:has([data-to="A2"]:is(:hover, :focus-visible)) .tab[data-tab="A2"]:not([aria-current="page"]),
+.root:has([data-to="A3"]:is(:hover, :focus-visible)) .tab[data-tab="A3"]:not([aria-current="page"]),
+.root:has([data-to="B1"]:is(:hover, :focus-visible)) .tab[data-tab="B1"]:not([aria-current="page"]),
+.root:has([data-to="B2"]:is(:hover, :focus-visible)) .tab[data-tab="B2"]:not([aria-current="page"]),
+.root:has([data-to="C1"]:is(:hover, :focus-visible)) .tab[data-tab="C1"]:not([aria-current="page"]),
+.root:has([data-to="C2"]:is(:hover, :focus-visible)) .tab[data-tab="C2"]:not([aria-current="page"]) {
+  background: var(--paper-shade);
+  box-shadow: inset 0 -3px 0 var(--red);
+}
+
+.turns {
+  display: none;
+}
+
+.turn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: var(--bar-h);
+  font-family: var(--f-gothic);
+  font-size: 1.05rem;
+  color: var(--ink);
+  border-right: 1px solid var(--hair);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.turn:first-child {
+  border-left: 1px solid var(--hair);
+}
+
+.turn:disabled {
+  color: rgb(22 22 22 / 0.3);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .turn:not(:disabled):hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@media (min-width: 700px) {
+  .tabName {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .tab {
+    font-size: 0.78rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .barBrand {
+    display: flex;
+    align-items: center;
+    font-family: var(--f-display);
+    font-size: 1.32rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .tabs {
+    flex: 0 1 auto;
+    margin-inline-start: auto;
+    grid-template-columns: repeat(7, auto);
+  }
+
+  .tab {
+    padding: 0 16px;
+  }
+
+  .turns {
+    display: flex;
+  }
+}
+
+/* ── Paper, main and pages ──────────────────────────────────────────── */
+
+.paper {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper {
+    animation: press 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.main {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 0 var(--margin) 112px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.page[hidden] {
+  display: none;
+}
+
+/* ── Masthead ───────────────────────────────────────────────────────── */
+
+.masthead {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 12px var(--margin) 0;
+}
+
+.skyline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ink);
+}
+
+.skyline > li {
+  display: flex;
+  min-width: 0;
+}
+
+.skyline > li + li {
+  border-left: 1px solid var(--hair);
+}
+
+.sky {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px 10px 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.skyline > li:first-child .sky {
+  padding-left: 0;
+}
+
+@media (hover: hover) {
+  .sky:hover {
+    background: var(--paper-shade);
+  }
+
+  .sky:hover .skyText {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.skyFigure {
+  font-family: var(--f-display);
+  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.7rem);
+  line-height: 0.9;
+  color: var(--red);
+}
+
+.skyCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.skyKicker {
+  font-family: var(--f-gothic);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.skyPage {
+  margin-left: 0.3em;
+  color: var(--red);
+}
+
+.skyText {
+  display: none;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  font-style: italic;
+}
+
+@media (min-width: 700px) {
+  .sky {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 16px;
+  }
+
+  .skyText {
+    display: block;
+  }
+}
+
+.nameplateRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-block: clamp(14px, 2vw, 24px) clamp(10px, 1.2vw, 16px);
+}
+
+.ear {
+  display: none;
+}
+
+.nameplate {
+  --np-size: clamp(2.6rem, 0.6rem + 9.4vw, 8.6rem);
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+.npTitle {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--np-size);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  text-shadow: 0 0 0.5px rgb(22 22 22 / 0.45);
+}
+
+/* Clears the descender of the "y" in the nameplate at every size. */
+.npMotto {
+  display: block;
+  margin-top: calc(var(--np-size) * 0.2);
+  font-size: clamp(0.92rem, 0.8rem + 0.45vw, 1.14rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.npName {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (min-width: 1000px) {
+  .nameplateRow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+  }
+
+  .ear {
+    display: block;
+    max-width: 200px;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--ink);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--hair);
+    font-size: 0.86rem;
+    line-height: 1.38;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .earLeft {
+    justify-self: start;
+  }
+
+  .earRight {
+    justify-self: end;
+  }
+}
+
+.earKicker {
+  margin-bottom: 4px;
+  font-family: var(--f-gothic);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.earLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .earLink {
+    padding-block: 12px;
+  }
+}
+
+.folioLine {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 16px;
+  margin-top: 9px;
+  padding: 7px 0 6px;
+  border-top: 3px solid var(--red);
+  border-bottom: 1px solid var(--red);
+  font-family: var(--f-gothic);
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.folioLine::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  border-top: 1px solid var(--red);
+}
+
+.folioLine > :nth-child(even) {
+  justify-self: end;
+  text-align: right;
+}
+
+.folioLink {
+  text-decoration: none;
+}
+
+.folioLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A full-size touch target that never moves the line. */
+@media (pointer: coarse) {
+  .folioLink {
+    margin-block: -13px;
+    padding-block: 13px;
+  }
+}
+
+@media (min-width: 700px) {
+  .folioLine {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 1.4em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead:not(.compact) .folioLine {
+    animation: rule 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* Opens from the centre. The vertical insets stay negative so the thin rule
+   drawn 7px above the box (::before) is never clipped, during or after. */
+@keyframes rule {
+  from {
+    clip-path: inset(-12px 50% -2px 50%);
+  }
+  to {
+    clip-path: inset(-12px 0 -2px 0);
+  }
+}
+
+/* Inside pages: the nameplate shrinks into a running head. */
+.compact .nameplateRow {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 12px 2px;
+}
+
+.compact .folioLine {
+  margin-top: 6px;
+  border-top-width: 1px;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.compact .folioLine::before {
+  display: none;
+}
+
+.compact .nameplate {
+  --np-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+}
+
+.compact .npMotto {
+  font-size: 0.92rem;
+}
+
+/* ── The turning leaf ───────────────────────────────────────────────── */
+
+.leaf {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.leaf:empty {
+  display: none;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  backface-visibility: hidden;
+  transform-origin: 0% 50%;
+  will-change: transform;
+  box-shadow: 0 0 0 1px rgb(22 22 22 / 0.1), 0 24px 70px rgb(22 22 22 / 0.3);
+}
+
+.sheet *,
+.sheet *::before,
+.sheet *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.gloss {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(to left, rgb(22 22 22 / 0.42), rgb(22 22 22 / 0.12) 45%, rgb(255 255 255 / 0.06));
+}
+
+.gloss[data-dir="back"] {
+  background: linear-gradient(to right, rgb(22 22 22 / 0.42), rgb(22 22 22 / 0.12) 45%, rgb(255 255 255 / 0.06));
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgb(22 22 22 / 0.34), rgb(22 22 22 / 0.08) 40%, rgb(22 22 22 / 0) 70%);
+}
+
+.shade[data-dir="back"] {
+  background: linear-gradient(to left, rgb(22 22 22 / 0.34), rgb(22 22 22 / 0.08) 40%, rgb(22 22 22 / 0) 70%);
+}
+
+/* A jump lands: the target is briefly washed in red, like a reader's marker. */
+@keyframes arrive {
+  0%,
+  45% {
+    background-color: rgb(143 29 29 / 0.1);
+  }
+  100% {
+    background-color: rgb(143 29 29 / 0);
+  }
+}
+
+.root [data-arrived] {
+  animation: arrive 2.1s ease-out both;
+}

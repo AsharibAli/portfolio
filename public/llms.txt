@@ -9,5 +9,5 @@
 
 ## Site
 
-- [Portfolio index](https://www.asharib.xyz/): 1 interactive portfolio experience in 1 genre (route /1), all rendered from the same profile data above.
+- [Portfolio index](https://www.asharib.xyz/): 2 interactive portfolio experiences in 1 genre (routes /1 to /2), all rendered from the same profile data above.
 - [Full portfolio](https://www.asharib.xyz/full): the complete profile as one conventional page.

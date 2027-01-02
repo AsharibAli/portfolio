@@ -1,0 +1,656 @@
+/* 002 — The Broadsheet: newspaper atoms shared by every page. */
+
+/* ── Bands: rows of columns with hairline column rules ───────────────────
+ * Each cell draws a column rule on its left edge and a cut-off rule along
+ * its top (inset by half a gutter, so rules stop short of each other the
+ * way a compositor would butt them). The band clips its outer 2px, so rules
+ * only ever appear *between* cells, whatever the wrap at each breakpoint.
+ */
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: calc(var(--gutter) / -2);
+  clip-path: inset(2px 0 0 2px);
+}
+
+.band > * {
+  position: relative;
+  min-width: 0;
+  padding: 18px calc(var(--gutter) / 2) 24px;
+  box-shadow: inset 1px 0 0 var(--hair);
+}
+
+.band > *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--gutter) / 2);
+  right: calc(var(--gutter) / 2);
+  border-top: 1px solid var(--hair);
+  pointer-events: none;
+}
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .band {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .band > * {
+    grid-column: span 6;
+  }
+
+  .band > .t2 {
+    grid-column: span 2;
+  }
+
+  .band > .t3 {
+    grid-column: span 3;
+  }
+
+  .band > .t4 {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 1100px) {
+  .band {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .band > * {
+    grid-column: span 12;
+  }
+
+  .band > .d3 {
+    grid-column: span 3;
+  }
+
+  .band > .d4 {
+    grid-column: span 4;
+  }
+
+  .band > .d5 {
+    grid-column: span 5;
+  }
+
+  .band > .d6 {
+    grid-column: span 6;
+  }
+
+  .band > .d7 {
+    grid-column: span 7;
+  }
+
+  .band > .d8 {
+    grid-column: span 8;
+  }
+
+  .band > .d9 {
+    grid-column: span 9;
+  }
+
+  .band > .d12 {
+    grid-column: span 12;
+  }
+}
+
+/* Span markers are only meaningful inside a band. */
+.d3,
+.d4,
+.d5,
+.d6,
+.d7,
+.d8,
+.d9,
+.d12,
+.t2,
+.t3,
+.t4 {
+  min-width: 0;
+}
+
+.anchor {
+  scroll-margin-top: calc(var(--bar-h) + 18px);
+}
+
+/* ── Type ────────────────────────────────────────────────────────────── */
+
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  font-family: var(--f-gothic);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.headline {
+  margin-top: 6px;
+  font-family: var(--f-text);
+  font-size: clamp(1.4rem, 1.05rem + 0.9vw, 2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.headlineLead {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 1.2rem + 2.3vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.016em;
+}
+
+.deck {
+  margin-top: 8px;
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-block: 10px 14px;
+  padding-block: 5px;
+  border-block: 1px solid var(--hair);
+  font-family: var(--f-gothic);
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.bylineLink {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bylineLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The desk's host and the post's contact address, set together on the right. */
+.bylineLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
+
+/* An address is printed as written: lower case, lightly tracked. */
+.bylineEmail {
+  min-width: 0;
+  font-size: 1.1em;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  column-width: 16rem;
+  column-gap: var(--gutter);
+  column-rule: 1px solid var(--hair);
+  orphans: 3;
+  widows: 3;
+}
+
+.para {
+  font-size: 1.07rem;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+/* Justify only where the browser can hyphenate (see use-hyphenation.ts). */
+[data-hyphens="off"] .para {
+  text-align: left;
+}
+
+/* A bullet and its references never part company across a column break. */
+.item {
+  break-inside: avoid;
+}
+
+.indent {
+  margin-top: 0.15em;
+  text-indent: 1.15em;
+}
+
+.dateline {
+  font-family: var(--f-gothic);
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.09em 0 0;
+  font-family: var(--f-display);
+  font-size: 4.15em;
+  line-height: 0.8;
+  color: var(--ink);
+}
+
+@supports (initial-letter: 3) {
+  .dropcap::first-letter {
+    float: none;
+    margin: 0 0.12em 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    initial-letter: 3;
+  }
+}
+
+.inlineLink {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease;
+}
+
+.inlineLink:hover {
+  color: var(--red);
+}
+
+/* Small standalone links: a full-size touch target that never moves a line. */
+@media (pointer: coarse) {
+  .inlineLink,
+  .bylineLink {
+    padding-block: 12px;
+  }
+
+  /* In the (flex) byline the padding would push the host off the line. */
+  .bylineLink {
+    margin-block: -12px;
+  }
+}
+
+.agate {
+  margin-top: 10px;
+  font-family: var(--f-gothic);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.boxTitle {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--ink);
+  font-family: var(--f-gothic);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.caption {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hair);
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.caption strong {
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ── References ("Read more") ────────────────────────────────────────── */
+
+.refs {
+  margin: 3px 0 12px;
+  font-family: var(--f-gothic);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+  text-align: left;
+  text-transform: uppercase;
+  break-inside: avoid;
+}
+
+.refsLabel {
+  margin-right: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.ref {
+  margin-right: 1em;
+  color: var(--red);
+  text-decoration: none;
+}
+
+.refLabel {
+  font-weight: 500;
+}
+
+.ref:hover .refLabel {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.refHost {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.refsStacked .refsLabel {
+  display: block;
+}
+
+.refsStacked .ref {
+  display: block;
+  margin: 3px 0 0;
+  padding-left: 0.9em;
+  text-indent: -0.9em;
+}
+
+.refsStacked .ref::before {
+  content: "▪ ";
+  color: var(--red);
+}
+
+.refText {
+  min-width: 0;
+}
+
+/* Touch: every reference is a full 44px row; stacked ones become a ruled list. */
+@media (pointer: coarse) {
+  .ref {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .refsStacked .ref {
+    display: flex;
+    gap: 0.65em;
+    margin: 0;
+    padding: 2px 0;
+    text-indent: 0;
+    border-top: 1px dotted var(--hair);
+  }
+
+  .refsStacked .ref:last-child {
+    border-bottom: 1px dotted var(--hair);
+  }
+
+  .refsStacked .ref::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    background: var(--red);
+  }
+}
+
+/* ── Jump lines ──────────────────────────────────────────────────────── */
+
+.jump {
+  font-family: var(--f-gothic);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.jump:hover,
+.jump:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.arrow {
+  display: inline-block;
+  width: 0.46em;
+  height: 0.62em;
+  margin-left: 0.5em;
+  vertical-align: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.arrowBack {
+  margin-left: 0;
+  margin-right: 0.5em;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.jump:hover .arrow {
+  transform: translateX(3px);
+}
+
+.jump:hover .arrowBack {
+  transform: translateX(-3px);
+}
+
+.jumpHead {
+  font-weight: 600;
+}
+
+/* Inline, so it never changes the line: padding widens only the touch target. */
+@media (pointer: coarse) {
+  .jump {
+    padding-block: 13px;
+  }
+}
+
+/* ── Stories ─────────────────────────────────────────────────────────── */
+
+.story {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Inside-page head and foot ───────────────────────────────────────── */
+
+.pageHead {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: clamp(14px, 2vw, 30px);
+  margin-top: clamp(8px, 1.4vw, 18px);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--red);
+}
+
+.pageHead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  border-top: 1px solid var(--red);
+}
+
+.pageFolio {
+  grid-row: span 2;
+  font-family: var(--f-display);
+  font-size: clamp(3.6rem, 2.4rem + 4.6vw, 7.6rem);
+  line-height: 0.76;
+  color: var(--red);
+}
+
+.pageTitle {
+  font-family: var(--f-gothic);
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.pageDeck {
+  margin-top: 8px;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.pageFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 26px;
+  padding-top: 10px;
+  border-top: 3px solid var(--ink);
+}
+
+.footFolio {
+  font-family: var(--f-gothic);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.footTurns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+
+/* Keyboard hint: only where a keyboard is likely. */
+.keyHint {
+  display: none;
+}
+
+.keyHint kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.3em;
+  border: 1px solid var(--hair);
+  font-family: var(--f-gothic);
+  font-size: 0.95em;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keyHint {
+    display: inline;
+  }
+}
+
+/* ── Halftone portrait ───────────────────────────────────────────────────
+ * Grey image at half brightness + a dot screen at half strength, summed
+ * (plus-lighter) and thresholded (contrast): dots grow with darkness. The
+ * result multiplies onto the newsprint, so white becomes paper.
+ */
+.halftoneFrame {
+  isolation: isolate;
+  background-color: var(--paper);
+  background-image: var(--grain);
+}
+
+.halftone {
+  --dot: 5px;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+  filter: contrast(30);
+  mix-blend-mode: multiply;
+}
+
+.halftoneImage {
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: grayscale(1) contrast(1.25) brightness(0.52);
+}
+
+.halftoneScreen {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle, #000, rgb(128 128 128)) 0 0 / var(--dot) var(--dot);
+  mix-blend-mode: plus-lighter;
+  transform: rotate(45deg);
+  transition: background-size 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .halftone:hover {
+    --dot: 9px;
+  }
+}
+
+/* ── Red pencil ring ─────────────────────────────────────────────────── */
+
+.pencil {
+  position: absolute;
+  left: calc(-5% - 13px);
+  top: -8px;
+  width: calc(110% + 28px);
+  height: calc(100% + 16px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pencil path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pencil path {
+    animation: draw 1.1s 0.65s cubic-bezier(0.55, 0.1, 0.3, 1) both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
